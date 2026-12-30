@@ -120,11 +120,135 @@ a:hover {
     letter-spacing: .5px;
 }
 
+.app-user-toggle {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: .5rem;
+    padding: .375rem .75rem;
+}
+
+.app-user-toggle:hover,
+.app-user-toggle:focus,
+.app-user-toggle.show {
+    color: #fff;
+    background-color: rgba(255, 255, 255, .12);
+    border-color: rgba(255, 255, 255, .55);
+}
+
+.app-user-dropdown {
+    background-color: var(--secondary-dark);
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: .5rem;
+    box-shadow: 0 .75rem 2rem var(--shadow-color);
+    padding: .35rem;
+    min-width: 13rem;
+}
+
+.app-user-dropdown .dropdown-item {
+    color: rgba(255, 255, 255, .9);
+    border-radius: .375rem;
+    padding: .5rem .75rem;
+}
+
+.app-user-dropdown .dropdown-item:hover,
+.app-user-dropdown .dropdown-item:focus {
+    color: #fff;
+    background-color: var(--primary-color);
+}
+
+.app-user-dropdown .dropdown-divider {
+    border-color: rgba(255, 255, 255, .2);
+}
+
+.app-menu-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: none;
+}
+
 .welcome-card {
     border: none;
     border-radius: var(--radius-lg);
     box-shadow: 0 0.75rem 2rem var(--shadow-color);
     background-color: var(--surface-color);
+}
+
+.page-card {
+    border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 0.5rem 1.5rem var(--shadow-color);
+    background-color: var(--surface-color);
+}
+
+.app-subnav .nav-link {
+    color: var(--secondary-dark);
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: .5rem;
+    font-weight: 500;
+}
+
+.app-subnav .nav-link:hover {
+    color: var(--primary-dark);
+    border-color: var(--primary-light);
+}
+
+.app-subnav .nav-link.active {
+    color: #fff;
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.table thead th {
+    color: var(--secondary-dark);
+    border-bottom-color: var(--border-color);
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field .form-control {
+    padding-right: 2.75rem;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    padding: 0 .75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted-color);
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 0 .375rem .375rem 0;
+}
+
+.password-toggle:hover,
+.password-toggle:focus {
+    color: var(--primary-dark);
+    background-color: transparent;
+    border-color: var(--primary-light);
+}
+
+.password-toggle svg {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.password-field .icon-eye-slash {
+    display: none;
+}
+
+.password-field.is-visible .icon-eye-open {
+    display: none;
+}
+
+.password-field.is-visible .icon-eye-slash {
+    display: inline-block;
 }
 
 .swatch {

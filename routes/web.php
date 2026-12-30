@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PerfilController;
+use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -20,3 +22,15 @@ Route::post('/logout', [AuthController::class, 'logout'])
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware('auth')->name('dashboard');
+
+Route::middleware('auth')->prefix('perfil')->name('perfil.')->group(function () {
+    Route::get('/', [PerfilController::class, 'show'])->name('show');
+    Route::get('/password', [PerfilController::class, 'editPassword'])->name('password.edit');
+    Route::put('/password', [PerfilController::class, 'updatePassword'])->name('password.update');
+});
+
+Route::middleware(['auth', 'perfil:Administrador'])->prefix('admin')->name('admin.')->group(function () {
+    Route::patch('usuarios/{usuario}/toggle-estado', [UsuarioController::class, 'toggleEstado'])
+        ->name('usuarios.toggle-estado');
+    Route::resource('usuarios', UsuarioController::class);
+});

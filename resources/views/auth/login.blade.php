@@ -35,16 +35,30 @@
 
                             <div class="mb-3">
                                 <label for="password" class="form-label">Contraseña</label>
-                                <input
-                                    type="password"
-                                    class="form-control @error('password') is-invalid @enderror"
-                                    id="password"
-                                    name="password"
-                                    required
-                                >
-                                @error('password')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+                                <div class="password-field">
+                                    <input
+                                        type="password"
+                                        class="form-control @error('password') is-invalid @enderror"
+                                        id="password"
+                                        name="password"
+                                        required
+                                    >
+                                    <button type="button" class="btn password-toggle" data-toggle-password title="Mostrar contraseña" aria-label="Mostrar contraseña">
+                                        <svg class="icon-eye-open" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M1 8s3-5 7-5 7 5 7 5-3 5-7 5-7-5-7-5z"/>
+                                            <circle cx="8" cy="8" r="2"/>
+                                        </svg>
+                                        <svg class="icon-eye-slash" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M1 1l14 14"/>
+                                            <path d="M6.2 3.2A7.7 7.7 0 0 1 8 3c4 0 7 5 7 5a12.8 12.8 0 0 1-2.2 2.7"/>
+                                            <path d="M4.2 4.6A12.9 12.9 0 0 0 1 8s3 5 7 5a7.5 7.5 0 0 0 2.3-.4"/>
+                                            <path d="M6.6 6.6a2 2 0 0 0 2.8 2.8"/>
+                                        </svg>
+                                    </button>
+                                    @error('password')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
                             </div>
 
                             <div class="form-check mb-4">
