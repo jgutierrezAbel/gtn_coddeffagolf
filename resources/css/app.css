@@ -76,7 +76,7 @@ a:hover {
 }
 
 .auth-logo {
-    max-height: 96px;
+    max-height: 120px;
     width: auto;
     object-fit: contain;
 }
@@ -110,7 +110,7 @@ a:hover {
 }
 
 .app-navbar .navbar-brand img {
-    max-height: 40px;
+    max-height: 48px;
     width: auto;
 }
 
