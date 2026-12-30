@@ -63,14 +63,15 @@
 
     <main class="container py-4 py-md-5">
         @auth
-            @if ((Auth::user()->perfil->nombre ?? null) === 'Administrador')
-                <div class="mb-4">
-                    <div class="nav app-subnav gap-2">
-                        <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Dashboard</a>
+            <div class="mb-4">
+                <div class="nav app-subnav gap-2">
+                    <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Dashboard</a>
+                    <a class="nav-link {{ request()->routeIs('proyectos.*') ? 'active' : '' }}" href="{{ route('proyectos.index') }}">Proyectos</a>
+                    @if ((Auth::user()->perfil->nombre ?? null) === 'Administrador')
                         <a class="nav-link {{ request()->routeIs('admin.usuarios.*') ? 'active' : '' }}" href="{{ route('admin.usuarios.index') }}">Usuarios</a>
-                    </div>
+                    @endif
                 </div>
-            @endif
+            </div>
         @endauth
 
         @if (session('success'))
